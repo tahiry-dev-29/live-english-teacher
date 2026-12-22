@@ -21,6 +21,7 @@ const UNPLAYABLE = new Set(['Polly', 'MiniMax']);
   selector: 'app-voice-live-test',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { class: 'block' },
   imports: [LucidePlay, LucideSquare],
   template: `
     <div class="flex items-center gap-2">
@@ -33,7 +34,7 @@ const UNPLAYABLE = new Set(['Polly', 'MiniMax']);
         @if (testing()) {
           <svg lucideSquare class="h-3.5 w-3.5"></svg> Stop
         } @else {
-          <svg lucidePlay class="h-3.5 w-3.5"></svg> Tester la voix
+          <svg lucidePlay class="h-3.5 w-3.5"></svg> Test voice
         }
       </button>
     </div>

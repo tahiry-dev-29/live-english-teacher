@@ -15,12 +15,17 @@ export const apiErrorInterceptor: HttpInterceptorFn = (request, next) => {
     catchError((error: unknown) => {
       if (error instanceof HttpErrorResponse) {
         const text = formatHttpError(error);
-        logger.error(MESSAGES.log.streamFailed, {
-          status: error.status,
-          url: request.url,
-          body: error.error,
-        });
-        notifications.error(text);
+        const isSilentAuthCheck =
+          request.url.endsWith('/auth/me') &&
+          (error.status === 0 || error.status === 401);
+        if (!isSilentAuthCheck) {
+          logger.error(MESSAGES.log.streamFailed, {
+            status: error.status,
+            url: request.url,
+            body: error.error,
+          });
+          notifications.error(text);
+        }
         return throwError(() => new Error(text));
       }
 

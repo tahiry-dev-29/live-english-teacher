@@ -6,7 +6,6 @@ import {
   signal,
 } from '@angular/core';
 import {
-  LucideHash,
   LucidePlus,
   LucidePencil,
   LucideTrash2,
@@ -22,7 +21,6 @@ import { canAddTag } from './settings-tags.util';
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
-    LucideHash,
     LucidePlus,
     LucidePencil,
     LucideTrash2,

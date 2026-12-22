@@ -1,0 +1,118 @@
+@media (max-width: 900px) {
+  .topbar,
+  .home-hero,
+  .practice-section,
+  .closing-section,
+  .site-footer {
+    width: min(100% - 40px, 560px);
+  }
+  .topbar {
+    height: 68px;
+  }
+  .desktop-nav {
+    display: none;
+  }
+  .nav-action {
+    font-size: 12px;
+  }
+  .home-hero {
+    min-height: auto;
+    grid-template-columns: 1fr;
+    gap: 40px;
+    padding-block: 66px 74px;
+  }
+  .hero-copy {
+    max-width: 520px;
+  }
+  h1 {
+    font-size: clamp(50px, 12vw, 72px);
+  }
+  .hero-index {
+    bottom: 24px;
+  }
+  .practice-section {
+    grid-template-columns: 1fr;
+    gap: 42px;
+    padding-block: 80px;
+  }
+  .closing-section {
+    min-height: 270px;
+    align-items: flex-start;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .site-footer {
+    min-height: 100px;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    padding-block: 16px;
+  }
+  .site-footer > span {
+    order: 3;
+    width: 100%;
+  }
+}
+
+@media (max-width: 420px) {
+  .topbar,
+  .home-hero,
+  .practice-section,
+  .closing-section,
+  .site-footer {
+    width: calc(100% - 32px);
+  }
+  .wordmark {
+    font-size: 13px;
+    gap: 8px;
+  }
+  .wordmark-mark {
+    width: 30px;
+    height: 30px;
+  }
+  .nav-action {
+    gap: 6px;
+    font-size: 11px;
+  }
+  .home-hero {
+    padding-top: 54px;
+  }
+  .hero-actions {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .conversation-head {
+    padding-inline: 14px;
+  }
+  .conversation-body {
+    padding-inline: 14px;
+  }
+  .conversation-footer {
+    gap: 9px;
+    padding-inline: 12px;
+  }
+  .waveform {
+    gap: 2px;
+  }
+  .waveform span {
+    width: 2px;
+    flex-basis: 2px;
+  }
+  .practice-row {
+    grid-template-columns: 32px 1fr 22px;
+    gap: 12px;
+  }
+  .site-footer > span {
+    font-size: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}

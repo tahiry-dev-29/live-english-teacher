@@ -3,6 +3,11 @@
 /* Markdown typography for AI/user messages — must stay global because
    ngx-markdown injects HTML via innerHTML (no Angular style encapsulation). */
 @import './styles/markdown.css';
+@import './styles/home-page/home-shell.css';
+@import './styles/home-page/home-conversation.css';
+@import './styles/home-page/home-conversation-controls.css';
+@import './styles/home-page/home-content.css';
+@import './styles/home-page/home-responsive.css';
 
 @plugin 'daisyui' {
   themes:

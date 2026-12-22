@@ -1,5 +1,11 @@
 import { httpResource } from '@angular/common/http';
-import { Injectable, inject, signal, computed } from '@angular/core';
+import {
+  Injectable,
+  inject,
+  signal,
+  computed,
+  type Resource,
+} from '@angular/core';
 import { ApiKeyService } from '@features/settings/services/api-key.service';
 import { API_URLS } from '@shared/constants/api-config';
 import {
@@ -20,16 +26,34 @@ import {
 export class ElevenLabsCatalogService {
   private readonly apiKeyService = inject(ApiKeyService);
 
+  /**
+   * Non-throwing read of a resource value.
+   *
+   * `Resource.value()` THROWS a `ResourceValueError` while the resource is in
+   * the error state. The backend dev server restarts on every Nx rebuild, so a
+   * transient blip (status 0 / NS_ERROR_CONNECTION_REFUSED) is routine in dev —
+   * reading `value()` unguarded inside a `computed()` would abort change
+   * detection and surface as "Unhandled application error ... Resource is
+   * currently in an error state". Gate on `status()` and fall back instead.
+   */
+  private safeValue<T>(resource: Resource<T | undefined>): T | undefined {
+    return resource.status() === 'error' ? undefined : resource.value();
+  }
+
   /** Live voices — starts empty, filled from /ai/voices. */
-  readonly voices = computed<TtsVoice[]>(() => this.voicesGet.value() ?? []);
+  readonly voices = computed<TtsVoice[]>(
+    () => this.safeValue(this.voicesGet) ?? [],
+  );
 
   /** Live TTS models — starts empty, filled from /ai/tts-models. */
-  readonly ttsModels = computed<TtsModel[]>(() => this.modelsGet.value() ?? []);
+  readonly ttsModels = computed<TtsModel[]>(
+    () => this.safeValue(this.modelsGet) ?? [],
+  );
 
   /** Providers — live data when available, falls back to static metadata. */
-  readonly providers = computed<TtsProviderMeta[]>(() => {
-    return this.providersGet.value() ?? KNOWN_TTS_PROVIDERS;
-  });
+  readonly providers = computed<TtsProviderMeta[]>(
+    () => this.safeValue(this.providersGet) ?? KNOWN_TTS_PROVIDERS,
+  );
 
   readonly liveError = computed<string | null>(() => {
     const err =
@@ -38,7 +62,12 @@ export class ElevenLabsCatalogService {
       this.modelsGet.error();
     if (!err) return null;
     if (typeof err === 'object' && err !== null && 'status' in err) {
-      return `Catalog unavailable (${(err as { status: number }).status}).`;
+      const { status } = err as { status: number };
+      // status 0 === the request never reached the server (backend restarting,
+      // offline, DNS/CORS failure). No HTTP status to report, so say so.
+      return status === 0
+        ? 'Catalog unreachable — is the backend running on port 3000?'
+        : `Catalog unavailable (${status}).`;
     }
     return err instanceof Error ? err.message : 'Load failed.';
   });

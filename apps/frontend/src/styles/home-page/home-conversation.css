@@ -1,0 +1,107 @@
+.hero-note {
+  margin: 18px 0 0;
+  color: var(--home-muted);
+  font-size: 12px;
+}
+
+.conversation {
+  overflow: hidden;
+  border: 1px solid var(--home-hairline);
+  border-radius: 18px;
+  background: var(--home-surface);
+  animation: hero-enter 700ms 100ms var(--home-ease) both;
+}
+
+.conversation-head {
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--home-hairline);
+}
+.tutor-avatar {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background: color-mix(in oklch, var(--home-accent) 18%, var(--home-surface));
+  color: var(--home-accent);
+  font-size: 16px;
+  font-weight: 600;
+}
+.tutor-meta {
+  display: grid;
+  gap: 5px;
+}
+.tutor-meta strong {
+  color: var(--home-ink);
+  font-size: 13px;
+  font-weight: 500;
+}
+.tutor-meta span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--home-muted);
+  font-size: 11px;
+}
+.tutor-meta i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-success);
+}
+.language-tag {
+  min-height: 30px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  padding-inline: 9px;
+  border: 1px solid var(--home-hairline);
+  border-radius: 7px;
+  color: var(--home-muted);
+  font-size: 10px;
+}
+.language-tag svg {
+  width: 13px;
+  height: 13px;
+}
+
+.conversation-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 22px 24px 26px;
+}
+.conversation-caption {
+  margin: 0 0 3px;
+  color: var(--home-muted);
+  font-size: 11px;
+}
+.bubble {
+  max-width: 86%;
+  padding: 12px 14px;
+  border: 1px solid var(--home-hairline);
+  border-radius: 4px 13px 13px 13px;
+  color: var(--home-ink);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.speaker {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--home-muted);
+  font-size: 10px;
+}
+.learner-bubble {
+  align-self: flex-end;
+  border-color: transparent;
+  border-radius: 13px 4px 13px 13px;
+  background: color-mix(in oklch, var(--home-accent) 13%, var(--home-surface));
+}
+.tutor-reply {
+  max-width: 76%;
+}

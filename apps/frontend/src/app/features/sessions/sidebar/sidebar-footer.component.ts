@@ -16,7 +16,7 @@ import { UserMenuComponent } from '../user-menu/user-menu.component';
   imports: [UserMenuComponent, LucideDownload, LucideSettings],
   template: `
     <div
-      class="border-t border-base-300/70 p-2.5"
+      class="border-t border-base-300/70 p-2"
       [class.flex]="collapsed()"
       [class.flex-col]="collapsed()"
       [class.items-center]="collapsed()"

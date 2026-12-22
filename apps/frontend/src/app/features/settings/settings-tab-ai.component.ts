@@ -32,21 +32,7 @@ import { toProviderOptions, getInputValue } from './settings-tab-ai.util';
     AiLiveTestComponent,
   ],
   template: `
-    <div class="space-y-5 pb-2">
-      <header class="border-b border-base-300 pb-4">
-        <p
-          class="text-[10px] font-semibold tracking-[0.18em] text-primary uppercase"
-        >
-          Model workspace
-        </p>
-        <h3 class="mt-1 text-xl font-semibold tracking-tight">
-          Choose the engine behind your tutor
-        </h3>
-        <p class="mt-1 max-w-xl text-sm text-base-content/55">
-          Live models are discovered from your provider. Your selection is used
-          for every conversation.
-        </p>
-      </header>
+    <div class="flex flex-col gap-5 pb-2">
       <app-select
         selectId="settings-ai-provider"
         [label]="t('ai.provider')"
@@ -57,15 +43,15 @@ import { toProviderOptions, getInputValue } from './settings-tab-ai.util';
       />
       <div class="space-y-2">
         <div class="flex items-center justify-between">
-          <p class="text-xs font-medium uppercase opacity-50">
-            API Key ({{ selectedProviderInfo()?.label || 'Server' }})
+          <p class="text-xs font-medium text-base-content/60">
+            API key ({{ selectedProviderInfo()?.label || 'Server' }})
           </p>
           @if (currentKeyValue()) {
-            <span class="badge badge-xs badge-success">Custom</span>
+            <span class="text-xs font-medium text-success">Custom</span>
           } @else if (aiConfig.provider() === 'default') {
-            <span class="badge badge-xs badge-success">Server</span>
+            <span class="text-xs font-medium text-success">Server</span>
           } @else {
-            <span class="badge badge-xs badge-warning">Required</span>
+            <span class="text-xs font-medium text-warning">Required</span>
           }
         </div>
         @if (aiConfig.provider() !== 'default') {
@@ -73,7 +59,7 @@ import { toProviderOptions, getInputValue } from './settings-tab-ai.util';
             <input
               [type]="showKey() ? 'text' : 'password'"
               class="input-bordered input join-item flex-1 font-mono text-xs input-sm"
-              placeholder="Enter API key for live models…"
+              placeholder="Enter API key"
               [value]="currentKeyValue()"
               (input)="onKeyInput($event)"
             />
@@ -103,12 +89,15 @@ import { toProviderOptions, getInputValue } from './settings-tab-ai.util';
       </div>
       <div class="space-y-2">
         <div class="flex items-center justify-between">
-          <p class="text-xs font-medium uppercase opacity-50">
-            Live Models ({{ filteredModels().length }})
+          <p class="text-xs font-medium text-base-content/60">
+            Live models
+            <span class="font-mono text-base-content/40 tabular-nums"
+              >({{ filteredModels().length }})</span
+            >
           </p>
           <button
             type="button"
-            class="btn gap-1 btn-ghost btn-xs"
+            class="btn gap-1.5 btn-ghost btn-xs"
             (click)="refreshModels()"
           >
             <svg

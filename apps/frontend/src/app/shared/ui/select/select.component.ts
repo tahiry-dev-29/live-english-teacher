@@ -27,6 +27,7 @@ import { selectedOptionLabel, selectSizeClasses } from './select-keyboard.util';
   selector: 'app-select',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { class: 'block' },
   imports: [LucideChevronDown, LucideCheck],
   templateUrl: './select.component.html',
 })

@@ -1,14 +1,14 @@
 <div class="space-y-4">
   <div class="flex items-center justify-between">
-    <p
-      class="flex items-center gap-1.5 text-xs font-medium tracking-wider text-base-content/50 uppercase"
-    >
-      <svg lucideHash class="h-3.5 w-3.5"></svg>
-      <span>Skill tags ({{ tags.allTags().length }})</span>
+    <p class="text-xs font-medium text-base-content/60">
+      Skill tags
+      <span class="font-mono text-base-content/40 tabular-nums"
+        >({{ tags.allTags().length }})</span
+      >
     </p>
     <button
       type="button"
-      class="btn gap-1 btn-ghost btn-xs"
+      class="btn gap-1.5 btn-ghost btn-xs"
       (click)="resetTags()"
       aria-label="Reset to defaults"
     >
@@ -17,9 +17,8 @@
     </button>
   </div>
 
-  <p class="text-[11px] leading-relaxed text-base-content/50">
-    Type # in the chat input to use a tag. Tags add a small system prompt for
-    that chat only.
+  <p class="text-xs text-base-content/60">
+    Type # in the chat input to apply a tag prompt for that chat
   </p>
 
   @if (tags.error() && tags.allTags().length === 0) {

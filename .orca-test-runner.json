@@ -1,0 +1,23 @@
+{
+  "$schema": "https://raw.githubusercontent.com/h00ns/test-runner-for-orca/main/schema/orca-test-runner.schema.json",
+  "autoRunScope": "all",
+  "projects": [
+    {
+      "name": "frontend (Vitest)",
+      "root": "",
+      "runner": "vitest",
+      "args": ["--config", "apps/frontend/vitest.config.ts"]
+    },
+    {
+      "name": "backend (Node test)",
+      "root": "",
+      "runner": "node",
+      "env": { "SWC_NODE_PROJECT": "libs/backend/feature-live/tsconfig.lib.json" },
+      "args": [
+        "--import", "@swc-node/register/esm-register",
+        "--import", "./scripts/test-ts-aliases.register.mjs",
+        "libs/backend/feature-live/src/lib/**/*.spec.ts"
+      ]
+    }
+  ]
+}

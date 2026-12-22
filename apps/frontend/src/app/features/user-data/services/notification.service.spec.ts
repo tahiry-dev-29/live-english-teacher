@@ -57,4 +57,28 @@ describe('NotificationService', () => {
     service.clear();
     expect(service.notifications().length).toBe(0);
   });
+
+  it('deduplicates active notifications with the same type and message', () => {
+    service.error('Network offline', 4000);
+    vi.advanceTimersByTime(2000);
+    service.error('Network offline', 4000);
+
+    expect(service.notifications().length).toBe(1);
+
+    vi.advanceTimersByTime(2500);
+    expect(service.notifications().length).toBe(1);
+
+    vi.advanceTimersByTime(1500);
+    expect(service.notifications().length).toBe(0);
+  });
+
+  it('caps visible notifications to 3 by evicting the oldest', () => {
+    service.info('One');
+    service.info('Two');
+    service.info('Three');
+    service.info('Four');
+
+    const messages = service.notifications().map((n) => n.message);
+    expect(messages).toEqual(['Two', 'Three', 'Four']);
+  });
 });

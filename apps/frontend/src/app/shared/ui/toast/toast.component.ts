@@ -34,16 +34,16 @@ import {
         display: block;
       }
       .toast {
-        animation: toast-in 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        animation: toast-in 0.25s cubic-bezier(0.22, 1, 0.36, 1);
       }
       @keyframes toast-in {
         from {
           opacity: 0;
-          transform: translateY(12px) scale(0.96);
+          transform: translateY(8px);
         }
         to {
           opacity: 1;
-          transform: translateY(0) scale(1);
+          transform: translateY(0);
         }
       }
     `,

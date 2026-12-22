@@ -1,0 +1,91 @@
+<main class="home-page">
+  <header class="topbar">
+    <a
+      class="wordmark"
+      routerLink="/home"
+      aria-label="Live English Teacher, accueil"
+    >
+      <img [src]="logoSrc()" alt="" class="h-7 w-7 shrink-0 rounded-md" />
+      <span>Live English<span class="wordmark-light">Teacher</span></span>
+    </a>
+    <nav class="desktop-nav" aria-label="Navigation principale">
+      <a href="#practice">La pratique</a>
+      <a href="#how-it-works">Comment ça marche</a>
+    </nav>
+    <div class="flex items-center gap-4">
+      @if (auth.user(); as currentUser) {
+        <button
+          type="button"
+          class="flex h-9 cursor-pointer items-center gap-2 rounded-full border border-base-300 bg-base-200 pr-3 pl-1 text-xs font-medium text-base-content transition-colors hover:bg-base-300/60"
+          (click)="openLoginDialog()"
+          [attr.aria-label]="currentUser.name || 'Compte utilisateur'"
+        >
+          @if (showAvatarImage()) {
+            <img
+              [src]="avatarUrl()"
+              [alt]="currentUser.name || 'Avatar'"
+              referrerpolicy="no-referrer"
+              (error)="avatarFailed.set(true)"
+              class="h-7 w-7 shrink-0 rounded-full object-cover"
+            />
+          } @else {
+            <span
+              class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-base-300 text-xs font-medium text-base-content"
+              aria-hidden="true"
+            >
+              {{ userInitial() }}
+            </span>
+          }
+          <span class="max-w-32 truncate">{{
+            currentUser.name || 'Compte'
+          }}</span>
+        </button>
+      } @else {
+        <button
+          type="button"
+          class="btn gap-1.5 rounded-lg border-base-300 btn-ghost text-xs btn-sm"
+          (click)="openLoginDialog()"
+        >
+          <svg lucideLogIn class="h-3.5 w-3.5"></svg>
+          <span>Sign in</span>
+        </button>
+      }
+      <a class="nav-action" routerLink="/chat"
+        >Ouvrir l’application <svg lucideArrowRight></svg
+      ></a>
+    </div>
+  </header>
+
+  <section class="home-hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="eyebrow">L’anglais, à voix haute</p>
+      <h1 id="hero-title">Prêt à parler ?</h1>
+      <p class="hero-description">Pratiquez l’anglais dans une conversation en direct, à votre rythme.</p>
+      <a class="button button-primary" routerLink="/chat">Commencer une conversation <svg lucideArrowRight></svg></a>
+    </div>
+    <div class="home-real-composer"><app-chat-input [value]="''" [disabled]="true" [isLoading]="false" [isPlaying]="false" [isRecording]="false" [isLiveActive]="false" (messageSent)="goToChat()" /></div>
+  </section>
+  <section class="home-real-sections" aria-label="À propos de la pratique">
+    <div><h2>Une conversation à la fois.</h2><p>Ouvrez une conversation, choisissez votre langue, puis parlez ou écrivez.</p></div>
+    <a routerLink="/chat">Ouvrir Live English Teacher <svg lucideArrowRight></svg></a>
+  </section>
+  <footer class="site-footer">
+    <a class="wordmark footer-wordmark" routerLink="/home"><img [src]="logoSrc()" alt="" class="h-6 w-6 shrink-0 rounded-md" /><span>Live English Teacher</span></a>
+    <span>Pratiquez l’anglais, simplement.</span>
+    <a routerLink="/chat">Ouvrir l’application <svg lucideArrowRight></svg></a>
+  </footer>
+</main>
+
+@if (showLoginDialog()) {
+  <dialog class="modal modal-open" open>
+    <div class="modal-box max-w-[420px] bg-transparent p-0 shadow-none">
+      <app-login-dialog
+        (closed)="closeLoginDialog()"
+        (authenticated)="onAuthenticated()"
+      />
+    </div>
+    <form method="dialog" class="modal-backdrop backdrop-blur-sm">
+      <button type="button" (click)="closeLoginDialog()">close</button>
+    </form>
+  </dialog>
+}

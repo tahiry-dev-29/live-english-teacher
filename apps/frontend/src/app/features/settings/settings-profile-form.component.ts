@@ -4,7 +4,6 @@ import {
   inject,
   DestroyRef,
 } from '@angular/core';
-import { LucideUser } from '@lucide/angular';
 import {
   UserProfileService,
   UserProfile,
@@ -15,48 +14,41 @@ import {
   selector: 'app-settings-profile-form',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [LucideUser],
+  host: { class: 'block' },
+  imports: [],
   template: `
-    <div class="space-y-2">
-      <p
-        class="flex items-center gap-1.5 text-xs font-medium tracking-wider text-base-content/50 uppercase"
-      >
-        <svg lucideUser class="h-3.5 w-3.5"></svg>
-        <span>Your profile</span>
-      </p>
-      <div class="grid grid-cols-1 gap-2 sm:grid-cols-3">
-        <label class="flex flex-col gap-1">
-          <span class="text-[11px] text-base-content/50">Name</span>
-          <input
-            type="text"
-            class="input-bordered input w-full text-xs input-sm"
-            placeholder="Your name"
-            [value]="profile.displayName()"
-            (input)="onProfileInput('displayName', $any($event.target).value)"
-          />
-        </label>
-        <label class="flex flex-col gap-1">
-          <span class="text-[11px] text-base-content/50">Profession</span>
-          <input
-            type="text"
-            class="input-bordered input w-full text-xs input-sm"
-            placeholder="e.g. Nurse, Student"
-            [value]="profile.profession()"
-            (input)="onProfileInput('profession', $any($event.target).value)"
-          />
-        </label>
-        <label class="flex flex-col gap-1">
-          <span class="text-[11px] text-base-content/50">Specialization</span>
-          <input
-            type="text"
-            class="input-bordered input w-full text-xs input-sm"
-            placeholder="e.g. Medical English"
-            [value]="profile.specialization()"
-            (input)="
-              onProfileInput('specialization', $any($event.target).value)
-            "
-          />
-        </label>
+    <div class="flex flex-wrap items-center justify-between gap-4 px-5 py-4">
+      <div class="min-w-0">
+        <p class="text-sm font-medium text-base-content">Profile</p>
+        <p class="text-xs text-base-content/60">Shared with your AI tutor</p>
+      </div>
+      <div class="flex shrink-0 flex-wrap justify-end gap-2">
+        <input
+          type="text"
+          class="input input-xs w-32 border-base-300 placeholder:opacity-40"
+          placeholder="Name"
+          aria-label="Name"
+          [value]="profile.displayName()"
+          (input)="onProfileInput('displayName', $any($event.target).value)"
+        />
+        <input
+          type="text"
+          class="input input-xs w-32 border-base-300 placeholder:opacity-40"
+          placeholder="Profession"
+          aria-label="Profession"
+          [value]="profile.profession()"
+          (input)="onProfileInput('profession', $any($event.target).value)"
+        />
+        <input
+          type="text"
+          class="input input-xs w-32 border-base-300 placeholder:opacity-40"
+          placeholder="Specialization"
+          aria-label="Specialization"
+          [value]="profile.specialization()"
+          (input)="
+            onProfileInput('specialization', $any($event.target).value)
+          "
+        />
       </div>
     </div>
   `,

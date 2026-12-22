@@ -165,7 +165,7 @@ describe('MemoryService (scoped, intent-driven)', () => {
     const warnings = notifications
       .notifications()
       .filter((n) => n.type === 'warning');
-    expect(warnings.length).toBe(4);
+    expect(warnings.length).toBe(1);
     expect(warnings[0].message).toBe(SHARED_MESSAGES.error.authRequired);
   });
 

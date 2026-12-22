@@ -1,22 +1,15 @@
 import {
   Component,
   ChangeDetectionStrategy,
-  computed,
   inject,
 } from '@angular/core';
 import { ThemeService } from './services/theme.service';
 import { I18nService } from './services/i18n.service';
-import {
-  FONT_FAMILIES,
-  fontCssFor,
-  fontLabelFor,
-  type FontFamily,
-} from './services/theme-tokens.util';
+import { FONT_FAMILIES, type FontFamily } from './services/theme-tokens.util';
 import {
   AVAILABLE_APP_LANGS,
   FONT_PRESETS,
   fontFamilyOptionsFor,
-  fontSizeDisplay,
 } from './settings-general.util';
 import {
   AppSelectComponent,
@@ -45,23 +38,21 @@ export class SettingsTabGeneralComponent {
     fontFamilyOptionsFor(FONT_FAMILIES);
 
   readonly fontPresets = FONT_PRESETS;
-  readonly availableLangs = AVAILABLE_APP_LANGS;
 
-  readonly activeSizeDisplay = computed(() =>
-    fontSizeDisplay(
-      this.themeService.fontSize(),
-      this.themeService.customFontSizePx(),
-    ),
-  );
-  readonly currentFontFamilyLabel = computed(() =>
-    fontLabelFor(this.themeService.fontFamily()),
-  );
-  readonly currentFontCss = computed(() =>
-    fontCssFor(this.themeService.fontFamily()),
-  );
+  /** App display languages → app-select options. */
+  readonly appLangOptions: SelectOption[] = AVAILABLE_APP_LANGS.map((l) => ({
+    value: l.code,
+    label: l.name,
+  }));
 
   t(key: string): string {
     return this.i18n.t()(key);
+  }
+
+  onAppLangChange(val: string | null): void {
+    if (val === 'en' || val === 'fr' || val === 'es') {
+      this.i18n.setLang(val);
+    }
   }
 
   onCustomSizeChange(val: number | string): void {
@@ -72,7 +63,7 @@ export class SettingsTabGeneralComponent {
     }
   }
 
-  onFontFamilyChange(val: string): void {
-    this.themeService.setFontFamily(val as FontFamily);
+  onFontFamilyChange(val: string | null): void {
+    if (val) this.themeService.setFontFamily(val as FontFamily);
   }
 }

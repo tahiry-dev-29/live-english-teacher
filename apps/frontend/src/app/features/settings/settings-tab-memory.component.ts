@@ -6,7 +6,6 @@ import {
   signal,
 } from '@angular/core';
 import {
-  LucideBrain,
   LucidePlus,
   LucidePencil,
   LucideTrash2,
@@ -19,7 +18,6 @@ import {
   canAddMemory,
   counterLabel,
   isEditing,
-  normalizeScope,
   scopeLabel,
   type MemoryScopeTab,
 } from '@features/user-data/services/memory-tab.util';
@@ -28,14 +26,7 @@ import {
   selector: 'app-settings-tab-memory',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [
-    LucideBrain,
-    LucidePlus,
-    LucidePencil,
-    LucideTrash2,
-    LucideCheck,
-    LucideX,
-  ],
+  imports: [LucidePlus, LucidePencil, LucideTrash2, LucideCheck, LucideX],
   templateUrl: './settings-tab-memory.component.html',
 })
 export class SettingsTabMemoryComponent {
@@ -54,12 +45,11 @@ export class SettingsTabMemoryComponent {
   readonly counter = computed(() =>
     counterLabel(this.memory.count(), this.memory.maxMemories()),
   );
+  readonly hasModelScope = computed(
+    () => this.owner.activeModelScope() !== null,
+  );
   readonly scopeName = computed(() =>
-    scopeLabel(
-      normalizeScope(this.scopeTab(), this.owner.activeModelScope()) === 'model'
-        ? this.owner.activeModelScope()
-        : null,
-    ),
+    scopeLabel(this.owner.activeModelScope()),
   );
 
   constructor() {

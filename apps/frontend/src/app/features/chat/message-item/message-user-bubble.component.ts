@@ -26,11 +26,11 @@ import { measureOverflow, COLLAPSED_LINE_COUNT } from './message-item.util';
   template: `
     <div class="flex w-full min-w-0 justify-end">
       <div
-        class="ml-auto max-w-[80%] min-w-0 rounded-3xl bg-base-200 px-5 py-2.5 text-[15px] leading-relaxed [overflow-wrap:anywhere] break-words text-base-content"
+        class="ml-auto max-w-[80%] min-w-0 rounded-3xl bg-base-200 px-5 py-1.5 text-[15px] leading-relaxed [overflow-wrap:anywhere] break-words text-base-content"
       >
         <div
           #userText
-          class="md-body max-w-none min-w-0 break-words text-base-content"
+          class="md-body user-message-body max-w-none min-w-0 break-words text-base-content"
           [class.line-clamp-5]="!showFull()"
         >
           <markdown [data]="text()" />

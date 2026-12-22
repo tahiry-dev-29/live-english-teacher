@@ -6,6 +6,7 @@ import { AiModelsModule } from './ai-models/ai-models.module';
 import { AiChatModule } from './ai-chat/ai-chat.module';
 import { ChatHistoryModule } from './chat-history/chat-history.module';
 import { UserDataModule } from './user-data/user-data.module';
+import { AuthModule } from './auth/auth.module';
 
 /**
  * Feature slice assembly (T100): no direct providers — only slice imports.
@@ -20,6 +21,7 @@ import { UserDataModule } from './user-data/user-data.module';
     ChatHistoryModule,
     UserDataModule,
     AiChatModule,
+    AuthModule,
   ],
   exports: [
     TranscribeModule,
@@ -28,6 +30,7 @@ import { UserDataModule } from './user-data/user-data.module';
     ChatHistoryModule,
     UserDataModule,
     AiChatModule,
+    AuthModule,
   ],
 })
 export class FeatureLiveModule {}

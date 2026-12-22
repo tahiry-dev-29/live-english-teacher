@@ -102,6 +102,20 @@ aucun `fetch()`, aucune `Promise` native d'entrée.**
 - **SSE chat stays `fetch()` + `ReadableStream`** — the only exception (streaming, not request/response).
 - **A mutation must never auto-execute**: its `params` must depend on an *intent* signal the user
   sets, never on a state signal — otherwise a signal change silently fires a POST/PATCH/DELETE.
+- **`params` must return `undefined` to stay idle — NEVER `null`.** Verified on @angular/core@20.3.11:
+  a non-`undefined` value is a *request*, so `params: () => this.addIntent()` (typed
+  `signal<T | null>(null)`) fires the POST/PATCH/DELETE **on service construction**, with an empty
+  id (`PATCH /memories/`). Always `params: () => this.addIntent() ?? undefined`.
+- **`resource.value()` THROWS `ResourceValueError` in the `error` state — `error()` does not.**
+  Never read `value()` unguarded in an `effect()`: a failed GET breaks the effect and propagates
+  into templates. Gate first: `if (this.get.status() === 'error') return;` then read `value()`.
+  `error()` is safe and is the way to surface the failure (`status` / `message`).
+- **Tests on Resources**: mock the transport with `provideHttpClient()` +
+  `provideHttpClientTesting()` / `HttpTestingController` (`expectOne`/`flush`/`verify`) — never
+  `vi.stubGlobal('fetch')`. `TestBed.tick()` alone is **not** enough to settle a resource: the
+  response resolves on a real timer, so `await new Promise(r => setTimeout(r, 0))` **then**
+  `TestBed.tick()`. Call `TestBed.resetTestingModule()` before `http.verify()`, otherwise live
+  `rxResource`s keep firing into the next test's backend.
 - **Syntaxe installée (vérifiée typings @angular/core@20.3.11)** : `resource()` / `rxResource()` utilisent `params` + `loader`/`stream` (pas `request` — ce nom n'existe que dans `HttpResourceRequest` de `httpResource()`). Suivre les typings installés, jamais la syntaxe aspirational d'une autre version.
 - **Error contract**: formater via `formatHttpError()` / `formatApiError()` ; le toast unique passe
   par `http-error.interceptor.ts`. Aucune chaîne d'erreur HTTP codée en dur dans un composant.

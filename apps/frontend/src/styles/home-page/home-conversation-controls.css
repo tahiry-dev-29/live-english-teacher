@@ -1,0 +1,92 @@
+.conversation-footer {
+  min-height: 68px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 12px 18px;
+  border-top: 1px solid var(--home-hairline);
+}
+.mode-button {
+  min-width: 72px;
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 8px;
+  background: var(--color-base-content);
+  color: var(--color-base-100);
+  font-size: 11px;
+}
+.mode-button svg {
+  width: 15px;
+  height: 15px;
+}
+.text-mode {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--home-hairline);
+  border-radius: 8px;
+  color: var(--home-muted);
+}
+.text-mode svg {
+  width: 16px;
+  height: 16px;
+}
+.waveform {
+  height: 35px;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+}
+.waveform span {
+  width: 3px;
+  height: var(--bar-height, 10px);
+  flex: 0 1 3px;
+  border-radius: 4px;
+  background: var(--home-accent);
+  transform: scaleY(0.45);
+  transform-origin: center;
+  animation: voice-wave 1.6s ease-in-out infinite alternate;
+}
+.waveform span:nth-child(4n + 1) {
+  --bar-height: 23px;
+  animation-delay: -500ms;
+}
+.waveform span:nth-child(4n + 2) {
+  --bar-height: 15px;
+  animation-delay: -900ms;
+}
+.waveform span:nth-child(4n + 3) {
+  --bar-height: 29px;
+  animation-delay: -250ms;
+}
+.waveform span:nth-child(5n) {
+  --bar-height: 19px;
+  animation-delay: -700ms;
+}
+.conversation-footnote {
+  padding: 0 20px 13px;
+  color: var(--home-muted);
+  font-size: 10px;
+  text-align: right;
+}
+.hero-index {
+  position: absolute;
+  right: 0;
+  bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--home-muted);
+  font-size: 10px;
+}
+.index-line {
+  width: 26px;
+  height: 1px;
+  background: var(--home-hairline);
+}

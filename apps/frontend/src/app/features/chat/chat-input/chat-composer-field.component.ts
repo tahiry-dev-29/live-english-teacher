@@ -44,7 +44,7 @@ import {
           placeholder="Ask anything"
           [disabled]="disabled()"
           aria-label="Message input"
-          class="max-h-80 min-h-12 w-full min-w-0 resize-none border-0 bg-transparent pr-8 text-[15px] leading-6 break-words text-base-content outline-none placeholder:text-base-content/40 focus:border-0 focus:ring-0 disabled:opacity-50"
+          class="max-h-80 min-h-12 w-full min-w-0 resize-none border-0 bg-transparent pr-8 text-[15px] leading-6 break-words text-base-content outline-none placeholder:opacity-40 focus:border-0 focus:ring-0 disabled:opacity-50"
         ></textarea>
 
         @if (suggestions().length > 0) {

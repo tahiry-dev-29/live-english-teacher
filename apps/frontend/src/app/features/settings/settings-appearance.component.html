@@ -1,24 +1,27 @@
-<!-- Theme Selection (Mini UI cards) -->
-<div class="space-y-2">
-  <p class="text-xs font-medium tracking-wider text-base-content/50 uppercase">
-    {{ t('general.theme') }}
-  </p>
-  <div class="grid grid-cols-3 gap-3">
-    <!-- Dark Card (Halloween theme) -->
+<!-- Theme selection -->
+<div class="flex flex-wrap items-center justify-between gap-4 px-5 py-4">
+  <div class="min-w-0">
+    <p class="text-sm font-medium text-base-content">
+      {{ t('general.theme') }}
+    </p>
+    <p class="text-xs text-base-content/60">{{ t('general.theme_hint') }}</p>
+  </div>
+
+  <div class="flex shrink-0 flex-wrap justify-end gap-2">
+    <!-- Dark card -->
     <button
       type="button"
-      class="group relative flex flex-col items-start gap-2.5 rounded-xl border p-2 text-left transition-all hover:border-primary/50"
+      class="relative flex w-28 shrink-0 flex-col gap-1.5 rounded-lg border p-1.5 text-left transition-colors hover:border-primary/50"
       [class.border-primary]="themeService.theme() === 'dark'"
       [class.bg-primary/5]="themeService.theme() === 'dark'"
       [class.border-base-300]="themeService.theme() !== 'dark'"
+      [attr.aria-pressed]="themeService.theme() === 'dark'"
       (click)="themeService.setTheme('dark')"
     >
-      <!-- Realistic mini app mockup: Dark theme (indigo-blue on dark base) -->
       <div
         data-theme="app-dark"
-        class="w-full rounded-lg border border-base-content/10 bg-base-100 p-2 shadow-xs"
+        class="w-full rounded border border-base-content/10 bg-base-100 p-1.5"
       >
-        <!-- Window top bar -->
         <div
           class="mb-1.5 flex items-center justify-between border-b border-base-content/10 pb-1.5"
         >
@@ -29,15 +32,12 @@
           </div>
           <div class="h-1.5 w-8 rounded-full bg-base-content/20"></div>
         </div>
-        <!-- Mini app layout: sidebar + content area -->
         <div class="flex gap-1.5">
-          <!-- Mini sidebar -->
           <div class="w-1/4 space-y-1 rounded bg-base-200 p-1">
             <div class="h-1.5 w-full rounded bg-primary"></div>
             <div class="h-1 w-3/4 rounded bg-base-content/20"></div>
             <div class="h-1 w-1/2 rounded bg-base-content/20"></div>
           </div>
-          <!-- Mini chat body -->
           <div class="flex-1 space-y-1 rounded bg-base-200/50 p-1">
             <div class="flex justify-start">
               <div class="h-2 w-3/5 rounded bg-base-300"></div>
@@ -52,33 +52,32 @@
         </div>
       </div>
 
-      <!-- Card footer -->
-      <div class="flex w-full items-center justify-between px-0.5">
-        <div class="flex items-center gap-1.5">
-          <svg lucideMoon class="h-3.5 w-3.5 text-base-content/70"></svg>
-          <span class="text-xs font-medium">{{ t('general.theme.dark') }}</span>
-        </div>
-        @if (themeService.theme() === 'dark') {
-          <span class="badge badge-xs badge-primary">Active</span>
-        }
-      </div>
+      <span class="text-center text-xs font-medium text-base-content">{{
+        t('general.theme.dark')
+      }}</span>
+      @if (themeService.theme() === 'dark') {
+        <span
+          class="absolute top-1 right-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-primary-content shadow"
+        >
+          <svg lucideCheck class="h-3 w-3"></svg>
+        </span>
+      }
     </button>
 
-    <!-- Light Card (Emerald theme) -->
+    <!-- Light card -->
     <button
       type="button"
-      class="group relative flex flex-col items-start gap-2.5 rounded-xl border p-2 text-left transition-all hover:border-primary/50"
+      class="relative flex w-28 shrink-0 flex-col gap-1.5 rounded-lg border p-1.5 text-left transition-colors hover:border-primary/50"
       [class.border-primary]="themeService.theme() === 'light'"
       [class.bg-primary/5]="themeService.theme() === 'light'"
       [class.border-base-300]="themeService.theme() !== 'light'"
+      [attr.aria-pressed]="themeService.theme() === 'light'"
       (click)="themeService.setTheme('light')"
     >
-      <!-- Realistic mini app mockup: Light theme (indigo-blue on light base) -->
       <div
         data-theme="app-light"
-        class="w-full rounded-lg border border-base-content/10 bg-base-100 p-2 shadow-xs"
+        class="w-full rounded border border-base-content/10 bg-base-100 p-1.5"
       >
-        <!-- Window top bar -->
         <div
           class="mb-1.5 flex items-center justify-between border-b border-base-content/10 pb-1.5"
         >
@@ -89,15 +88,12 @@
           </div>
           <div class="h-1.5 w-8 rounded-full bg-base-content/20"></div>
         </div>
-        <!-- Mini app layout: sidebar + content area -->
         <div class="flex gap-1.5">
-          <!-- Mini sidebar -->
           <div class="w-1/4 space-y-1 rounded bg-base-200 p-1">
             <div class="h-1.5 w-full rounded bg-primary"></div>
             <div class="h-1 w-3/4 rounded bg-base-content/20"></div>
             <div class="h-1 w-1/2 rounded bg-base-content/20"></div>
           </div>
-          <!-- Mini chat body -->
           <div class="flex-1 space-y-1 rounded bg-base-200/50 p-1">
             <div class="flex justify-start">
               <div class="h-2 w-3/5 rounded bg-base-300"></div>
@@ -112,35 +108,32 @@
         </div>
       </div>
 
-      <!-- Card footer -->
-      <div class="flex w-full items-center justify-between px-0.5">
-        <div class="flex items-center gap-1.5">
-          <svg lucideSun class="h-3.5 w-3.5 text-base-content/70"></svg>
-          <span class="text-xs font-medium">{{
-            t('general.theme.light')
-          }}</span>
-        </div>
-        @if (themeService.theme() === 'light') {
-          <span class="badge badge-xs badge-primary">Active</span>
-        }
-      </div>
+      <span class="text-center text-xs font-medium text-base-content">{{
+        t('general.theme.light')
+      }}</span>
+      @if (themeService.theme() === 'light') {
+        <span
+          class="absolute top-1 right-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-primary-content shadow"
+        >
+          <svg lucideCheck class="h-3 w-3"></svg>
+        </span>
+      }
     </button>
 
-    <!-- System Card -->
+    <!-- System card -->
     <button
       type="button"
-      class="group relative flex flex-col items-start gap-2.5 rounded-xl border p-2 text-left transition-all hover:border-primary/50"
+      class="relative flex w-28 shrink-0 flex-col gap-1.5 rounded-lg border p-1.5 text-left transition-colors hover:border-primary/50"
       [class.border-primary]="themeService.theme() === 'system'"
       [class.bg-primary/5]="themeService.theme() === 'system'"
       [class.border-base-300]="themeService.theme() !== 'system'"
+      [attr.aria-pressed]="themeService.theme() === 'system'"
       (click)="themeService.setTheme('system')"
     >
-      <!-- Realistic mini app mockup: Split Dark & Light (same indigo-blue brand) -->
       <div
-        class="flex w-full overflow-hidden rounded-lg border border-base-content/10 shadow-xs"
+        class="flex w-full overflow-hidden rounded border border-base-content/10"
       >
-        <!-- Left: app-dark half -->
-        <div data-theme="app-dark" class="w-1/2 bg-base-100 p-2">
+        <div data-theme="app-dark" class="w-1/2 bg-base-100 p-1.5">
           <div
             class="mb-1.5 flex items-center gap-1 border-b border-base-content/10 pb-1.5"
           >
@@ -154,10 +147,9 @@
           </div>
         </div>
 
-        <!-- Right: app-light half -->
         <div
           data-theme="app-light"
-          class="w-1/2 border-l border-base-content/10 bg-base-100 p-2"
+          class="w-1/2 border-l border-base-content/10 bg-base-100 p-1.5"
         >
           <div
             class="mb-1.5 flex items-center justify-end gap-1 border-b border-base-content/10 pb-1.5"
@@ -172,18 +164,16 @@
         </div>
       </div>
 
-      <!-- Card footer -->
-      <div class="flex w-full items-center justify-between px-0.5">
-        <div class="flex items-center gap-1.5">
-          <svg lucideMonitor class="h-3.5 w-3.5 text-base-content/70"></svg>
-          <span class="text-xs font-medium">{{
-            t('general.theme.system')
-          }}</span>
-        </div>
-        @if (themeService.theme() === 'system') {
-          <span class="badge badge-xs badge-primary">Active</span>
-        }
-      </div>
+      <span class="text-center text-xs font-medium text-base-content">{{
+        t('general.theme.system')
+      }}</span>
+      @if (themeService.theme() === 'system') {
+        <span
+          class="absolute top-1 right-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-primary-content shadow"
+        >
+          <svg lucideCheck class="h-3 w-3"></svg>
+        </span>
+      }
     </button>
   </div>
 </div>

@@ -73,6 +73,7 @@ export class PromptTagService {
       }
     });
     effect(() => {
+      if (this.addResult.status() === 'error') return;
       const created = this.addResult.value();
       if (created) {
         const tag: PromptTag = { ...created, custom: true };
@@ -83,6 +84,7 @@ export class PromptTagService {
       }
     });
     effect(() => {
+      if (this.updateResult.status() === 'error') return;
       const updated = this.updateResult.value();
       const intent = this.updateIntent();
       if (updated && intent) {

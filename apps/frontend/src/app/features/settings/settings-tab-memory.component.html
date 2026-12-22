@@ -1,39 +1,38 @@
 <div class="space-y-4">
   <div class="flex items-center justify-between">
-    <p
-      class="flex items-center gap-1.5 text-xs font-medium tracking-wider text-base-content/50 uppercase"
-    >
-      <svg lucideBrain class="h-3.5 w-3.5"></svg>
-      <span>Memory</span>
-    </p>
-    <span class="badge badge-ghost badge-sm tabular-nums">{{ counter() }}</span>
+    <p class="text-xs font-medium text-base-content/60">Memory</p>
+    <span class="font-mono text-xs text-base-content/50 tabular-nums">{{
+      counter()
+    }}</span>
   </div>
 
-  <p class="text-[11px] leading-relaxed text-base-content/50">
-    Things to remember about you across chats — like ChatGPT memories.
+  <p class="text-xs text-base-content/60">
+    Things to remember about you across chats
   </p>
 
-  <div class="join w-full" role="tablist" aria-label="Memory scope">
-    <button
-      type="button"
-      role="tab"
-      class="btn join-item flex-1 btn-xs"
-      [class.btn-active]="scopeTab() === 'global'"
-      (click)="selectTab('global')"
-    >
-      All models
-    </button>
-    <button
-      type="button"
-      role="tab"
-      class="btn join-item flex-1 btn-xs"
-      [class.btn-active]="scopeTab() === 'model'"
-      (click)="selectTab('model')"
-      [title]="scopeName()"
-    >
-      {{ scopeName() }}
-    </button>
-  </div>
+  @if (hasModelScope()) {
+    <div class="join w-full" role="tablist" aria-label="Memory scope">
+      <button
+        type="button"
+        role="tab"
+        class="btn join-item flex-1 btn-xs"
+        [class.btn-active]="scopeTab() === 'global'"
+        (click)="selectTab('global')"
+      >
+        All models
+      </button>
+      <button
+        type="button"
+        role="tab"
+        class="btn join-item flex-1 btn-xs"
+        [class.btn-active]="scopeTab() === 'model'"
+        (click)="selectTab('model')"
+        [title]="scopeName()"
+      >
+        {{ scopeName() }}
+      </button>
+    </div>
+  }
 
   @if (readOnly()) {
     <p class="rounded-lg border border-info/30 bg-info/10 p-3 text-xs">

@@ -19,9 +19,7 @@ import { I18nService } from '@features/settings/services/i18n.service';
   template: `
     <div class="space-y-4">
       <div class="space-y-1">
-        <p
-          class="text-xs font-medium tracking-wider text-base-content/50 uppercase"
-        >
+        <p class="text-xs font-medium text-base-content/60">
           {{ t('language.learning') }}
         </p>
         <p class="text-xs text-base-content/60">
@@ -29,11 +27,11 @@ import { I18nService } from '@features/settings/services/i18n.service';
         </p>
       </div>
 
-      <div class="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+      <div class="grid grid-cols-2 gap-3 sm:grid-cols-3">
         @for (lang of languagesList; track lang.code) {
           <button
             type="button"
-            class="flex flex-col items-start justify-between rounded-xl border p-3 text-left transition-all"
+            class="flex flex-col items-start gap-2 rounded-xl border p-3 text-left transition-colors"
             [class.border-primary]="
               languageService.selectedLanguageCode() === lang.code
             "
@@ -51,22 +49,12 @@ import { I18nService } from '@features/settings/services/i18n.service';
             "
             (click)="onSelectLanguage(lang.code)"
           >
-            <div class="flex w-full items-center justify-between">
-              <span
-                class="font-mono text-xs font-bold tracking-wider text-primary uppercase"
-              >
-                {{ lang.code }}
-              </span>
-              @if (languageService.selectedLanguageCode() === lang.code) {
-                <span class="badge badge-xs badge-primary">Active</span>
-              }
-            </div>
-            <div class="mt-2.5">
-              <p class="text-sm font-semibold text-base-content">
-                {{ lang.name }}
-              </p>
-              <p class="text-[11px] text-base-content/50">Audio & Lessons</p>
-            </div>
+            <span class="font-mono text-xs font-medium text-primary uppercase">
+              {{ lang.code }}
+            </span>
+            <p class="text-sm font-medium text-base-content">
+              {{ lang.name }}
+            </p>
           </button>
         }
       </div>

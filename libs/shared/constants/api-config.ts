@@ -8,6 +8,7 @@
 import { environment } from '@environment';
 import {
   AI_ENDPOINTS,
+  AUTH_ENDPOINTS,
   USER_ENDPOINTS,
   buildApiUrl,
   type AnyEndpoint,
@@ -77,10 +78,21 @@ export const USER_URLS = {
   profile: getUserUrl('profile'),
 } as const;
 
-/** Pre-resolved combined API endpoint URLs (AI + User) */
+/**
+ * Pre-resolved Auth endpoint URLs
+ */
+export const AUTH_URLS = {
+  me: buildApiUrl(API_BASE_URL, AUTH_ENDPOINTS.me),
+  email: buildApiUrl(API_BASE_URL, AUTH_ENDPOINTS.email),
+  google: buildApiUrl(API_BASE_URL, AUTH_ENDPOINTS.google),
+  logout: buildApiUrl(API_BASE_URL, AUTH_ENDPOINTS.logout),
+} as const;
+
+/** Pre-resolved combined API endpoint URLs (AI + User + Auth) */
 export const API_URLS = {
   ...AI_URLS,
   ...USER_URLS,
+  ...AUTH_URLS,
 } as const;
 
 /**

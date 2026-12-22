@@ -62,6 +62,23 @@ export const USER_ENDPOINTS = {
 } as const;
 
 // ============================================
+// Auth Endpoints (Email + Google OAuth)
+// ============================================
+export const AUTH_ENDPOINTS = {
+  /** GET /api/auth/me - Current authenticated user */
+  me: '/auth/me' as const,
+
+  /** POST /api/auth/email - Passwordless email sign-in */
+  email: '/auth/email' as const,
+
+  /** GET /api/auth/google - Start Google OAuth flow */
+  google: '/auth/google' as const,
+
+  /** POST /api/auth/logout - Clear session */
+  logout: '/auth/logout' as const,
+} as const;
+
+// ============================================
 // GraphQL Endpoint
 // ============================================
 export const GRAPHQL_ENDPOINT = '/graphql' as const;
@@ -84,4 +101,6 @@ export type UserEndpoint = {
     ? (typeof USER_ENDPOINTS)[K]
     : never;
 }[keyof typeof USER_ENDPOINTS];
-export type AnyEndpoint = AiEndpoint | UserEndpoint | typeof GRAPHQL_ENDPOINT;
+export type AuthEndpoint = (typeof AUTH_ENDPOINTS)[keyof typeof AUTH_ENDPOINTS];
+export type AnyEndpoint =
+  AiEndpoint | UserEndpoint | AuthEndpoint | typeof GRAPHQL_ENDPOINT;

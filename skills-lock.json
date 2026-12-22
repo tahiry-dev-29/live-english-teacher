@@ -1,17 +1,24 @@
 {
-  "version": 1,
   "skills": {
     "angular-developer": {
-      "source": "angular/skills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "angular-developer/SKILL.md",
-      "computedHash": "0850aa966b6a7da1151daa9d0ef2081bf397f052573a35c1643fb92b948f0f00"
+      "source": "angular/skills",
+      "sourceType": "github"
     },
     "daisyui": {
-      "source": "saadeghi/daisyui",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/daisyui/SKILL.md",
-      "computedHash": "f70ffeaaa312ed8ef46cf08fc6b0a524f3c7dcc36fc1ec531eba6ef45b259fe5"
+      "source": "saadeghi/daisyui",
+      "sourceType": "github"
+    },
+    "libraries-dev": {
+      "commit": "9194b0e215390773abbc753da506b35a081ad501",
+      "computedHash": "d5325c4b8a74b2eb6f31c5b16e2349733b8d66f98c8638c6a06db2dccaf3557b",
+      "skillPath": "skills/libraries-dev/SKILL.md",
+      "source": "Jakubantalik/Libraries.dev",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }

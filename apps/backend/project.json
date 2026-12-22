@@ -11,14 +11,14 @@
     "test": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "node --experimental-strip-types --experimental-transform-types --test libs/backend/feature-live/src/lib/**/*.spec.ts",
+        "command": "SWC_NODE_PROJECT=libs/backend/feature-live/tsconfig.lib.json node --import @swc-node/register/esm-register --import ./scripts/test-ts-aliases.register.mjs --test \"libs/backend/feature-live/src/lib/**/*.spec.ts\"",
         "cwd": "{workspaceRoot}"
       }
     },
     "e2e": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "node --experimental-strip-types --experimental-transform-types --test apps/backend/src/**/*.spec.ts",
+        "command": "SWC_NODE_PROJECT=libs/backend/feature-live/tsconfig.lib.json node --import @swc-node/register/esm-register --import ./scripts/test-ts-aliases.register.mjs --test \"apps/backend/src/**/*.spec.ts\"",
         "cwd": "{workspaceRoot}"
       }
     },

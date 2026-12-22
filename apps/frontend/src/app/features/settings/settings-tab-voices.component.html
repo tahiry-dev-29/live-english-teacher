@@ -1,4 +1,4 @@
-<div class="space-y-6">
+<div class="flex flex-col gap-5">
   <app-select
     selectId="settings-tts-provider"
     [label]="t('voices.provider')"
@@ -13,7 +13,7 @@
     ttsService.selectedProviderId() !== 'default' &&
     selectedProviderMeta()?.hasCustomKeys
   ) {
-    <div class="space-y-2">
+    <div class="space-y-1.5">
       <div class="flex items-center justify-between">
         <label
           class="text-xs font-medium text-base-content/60"
@@ -22,16 +22,17 @@
           API key
         </label>
         @if (currentKeyValue()) {
-          <span class="text-[10px] font-medium text-success">Active</span>
+          <span class="text-xs font-medium text-success">Active</span>
         } @else {
-          <span class="text-[10px] font-medium text-warning">Required</span>
+          <span class="text-xs font-medium text-warning">Required</span>
         }
       </div>
       <div class="join w-full">
         <input
           id="settings-tts-key"
           [type]="showKey() ? 'text' : 'password'"
-          class="input join-item flex-1 font-mono input-sm"
+          class="input-bordered input join-item flex-1 font-mono text-xs input-sm"
+          placeholder="Enter API key"
           [value]="currentKeyValue()"
           (input)="onKeyInput($event)"
         />
@@ -50,7 +51,7 @@
         @if (currentKeyValue()) {
           <button
             type="button"
-            class="btn btn-ghost text-error btn-sm"
+            class="btn join-item btn-ghost text-error btn-sm"
             (click)="onClearKey()"
           >
             Clear
@@ -71,18 +72,18 @@
     />
   }
 
-  <section class="space-y-3 border-t border-base-300 pt-5">
+  <section class="space-y-2 border-t border-base-300 pt-4">
     <div class="flex items-center justify-between">
-      <h3 class="text-sm font-semibold">Voice</h3>
+      <h3 class="text-xs font-medium text-base-content/60">Voice</h3>
       @if (ttsService.voices().length > 0) {
-        <span class="text-xs text-base-content/40">{{
+        <span class="font-mono text-xs text-base-content/40 tabular-nums">{{
           ttsService.voices().length
         }}</span>
       }
     </div>
 
     @if (ttsService.loading()) {
-      <p class="text-sm text-base-content/50">Loading voices…</p>
+      <p class="text-xs text-base-content/60">Loading voices…</p>
     } @else if (ttsService.voices().length > 0) {
       <app-select
         selectId="settings-tutor-voice"
@@ -94,14 +95,14 @@
       <app-voice-live-test [voiceId]="ttsService.selectedVoiceId()" />
     } @else {
       <p
-        class="rounded-lg border border-dashed border-base-300 p-3 text-sm text-base-content/50"
+        class="rounded-lg border border-dashed border-base-300 p-3 text-xs text-base-content/60"
       >
         {{ ttsService.liveError() || 'Add an API key to load voices.' }}
       </p>
     }
   </section>
 
-  <section class="border-t border-base-300 pt-5">
+  <section class="border-t border-base-300 pt-4">
     <app-select
       selectId="settings-stt-model"
       [label]="t('voices.stt_model')"

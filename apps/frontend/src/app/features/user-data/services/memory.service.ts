@@ -38,8 +38,10 @@ export class MemoryService {
   readonly error = computed<string | null>(() =>
     readResourceError(this.memoriesGet.error()),
   );
-  readonly maxMemories = computed(
-    () => this.memoriesGet.value()?.maxMemories ?? 0,
+  readonly maxMemories = computed(() =>
+    this.memoriesGet.hasValue()
+      ? (this.memoriesGet.value()?.maxMemories ?? 0)
+      : 0,
   );
   readonly count = computed(() => this.memories().length);
   readonly isFull = computed(
@@ -49,7 +51,9 @@ export class MemoryService {
   /** Server list + confirmed results + optimistic intents, scope-matched. */
   readonly memories = linkedSignal(() =>
     mergeMemories(
-      this.memoriesGet.value()?.items ?? [],
+      this.memoriesGet.hasValue()
+        ? (this.memoriesGet.value()?.items ?? [])
+        : [],
       this.owner.effectiveScope(),
       readMutationResult(this.mutations.addResult, this.mutations.addIntent()),
       readMutationResult(
